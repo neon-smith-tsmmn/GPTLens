@@ -28,12 +28,12 @@ def run(args):
         openai.api_key = OPENAI_API_KEY
     else:
         openai.api_key = args.openai_api_key
-    critic_dir = os.path.join("src/logs", args.auditor_dir, f"critic_{args.backend}_{args.temperature}_{args.num_critic}_{args.shot}")
+    critic_dir = f"src/logs/{args.auditor_dir}/critic_{args.backend}_{args.temperature}_{args.num_critic}_{args.shot}"
 
-    for filename in stqdm(os.listdir(os.path.join("src/logs", args.auditor_dir))):
+    for filename in stqdm(os.listdir(f"src/logs/{args.auditor_dir}")):
         if not filename.endswith("json"):
             continue
-        filepath = os.path.join("src/logs", args.auditor_dir, filename)
+        filepath = f"src/logs/{args.auditor_dir}/{filename}"
         with open(filepath, "r") as f:
             auditor_output_list = json.load(f)
 
@@ -74,7 +74,7 @@ def run(args):
 
             critic_bug_info_final_list.append(critic_bug_info)
 
-        filepath = os.path.join(critic_dir, filename)
+        filepath = f"{critic_dir}/{filename}"
         # dump the file
         os.makedirs(os.path.dirname(filepath), exist_ok=True)
 

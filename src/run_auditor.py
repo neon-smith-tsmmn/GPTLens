@@ -88,7 +88,7 @@ def run(args):
             info.update({"file_name": file_name, "label": label, "description": description})
             all_bug_info_list.append(info)
 
-        file = os.path.join(log_dir, CVE_index+".json")
+        file = f"{log_dir}/{CVE_index}.json"
         os.makedirs(os.path.dirname(file), exist_ok=True)
 
         with open(file, 'w') as f:
